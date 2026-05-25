@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My First Web App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <main class="card">
+      <h1>My First Web App</h1>
+      <p class="subtitle">Built with Python and Flask</p>
+
+      <section>
+        <h2>Say hello</h2>
+        <form method="post">
+          <input type="hidden" name="action" value="greet" />
+          <label for="name">Your name</label>
+          <input
+            id="name"
+            name="name"
+            type="text"
+            placeholder="e.g. Alex"
+            value="{{ name }}"
+            autofocus
+          />
+          <button type="submit">Greet me</button>
+        </form>
+        {% if name %}
+        <p class="greeting">Hello, <strong>{{ name }}</strong>! Welcome to your first project.</p>
+        {% endif %}
+      </section>
+
+      <section>
+        <h2>Click counter</h2>
+        <p class="count-display">You clicked <strong>{{ click_count }}</strong> time{% if click_count != 1 %}s{% endif %}.</p>
+        <form method="post">
+          <input type="hidden" name="action" value="count" />
+          <button type="submit" class="secondary">+1 click</button>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>
